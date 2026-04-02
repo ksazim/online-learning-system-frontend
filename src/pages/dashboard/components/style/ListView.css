@@ -1,0 +1,550 @@
+/* Base List Page Styles */
+.admin-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.admin-list-page h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #374151;
+}
+
+.admin-table th {
+  background-color: #f3f4f6;
+  font-weight: 500;
+}
+
+.admin-table tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Actions buttons */
+.actions-cell {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.action-btn {
+  padding: 6px 10px;
+  height: 30px !important;
+  width: 30px !important;
+  border-radius: 4px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.2s ease;
+  min-width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn.edit {
+  background-color: #4f46e5;
+}
+
+.action-btn.edit:hover {
+  background-color: #4338ca;
+  transform: scale(1.05);
+}
+
+.action-btn.delete {
+  background-color: #dc2626;
+}
+
+.action-btn.delete:hover {
+  background-color: #b91c1c;
+  transform: scale(1.05);
+}
+
+.action-btn.view {
+  background-color: #16a34a;
+}
+
+.action-btn.view:hover {
+  background-color: #15803d;
+  transform: scale(1.05);
+}
+
+.action-btn.curriculum {
+  background-color: #f57125;
+}
+
+.action-btn.curriculum:hover {
+  background-color: #df651e;
+  transform: scale(1.05);
+}
+
+.action-btn.content {
+  background-color: #0891b2;
+}
+
+.action-btn.content:hover {
+  background-color: #0e7490;
+  transform: scale(1.05);
+}
+
+.admin-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.add-btn {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+  font-weight: 500;
+}
+
+.add-btn:hover {
+  background-color: #4338ca;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 850px;
+
+  /* KEY FIX */
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Larger modal for test creation */
+.modal-content:has(form[style*="maxHeight"]) {
+  max-width: 900px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f3f4f6;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+/* Modal Form */
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-content form h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+/* Form Fields */
+.modal-content label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  outline: none;
+}
+
+.modal-content textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Form Buttons */
+.modal-content button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.modal-content button[type='submit'] {
+  background-color: #4f46e5;
+  color: #fff;
+}
+
+.modal-content button[type='submit']:hover {
+  background-color: #4338ca;
+}
+
+.modal-content button[type='button'] {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.modal-content button[type='button']:hover {
+  background-color: #d1d5db;
+}
+
+/* ============================================ */
+/* DRILL-DOWN / CURRICULUM VIEW STYLES */
+/* ============================================ */
+
+/* Main container for courses with drill-down */
+.courses-admin-container {
+  display: flex;
+  gap: 0;
+  height: calc(100vh - 120px);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Drill-down sidebar (minimized course/class list) */
+.drill-down-sidebar {
+  width: 200px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.drill-down-sidebar-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drill-down-sidebar-header h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.close-btn-mini {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+.close-btn-mini:hover {
+  color: #111827;
+}
+
+.drill-down-sidebar-actions {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-add-btn {
+  width: 100%;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s ease;
+  font-weight: 500;
+}
+
+.sidebar-add-btn:hover {
+  background-color: #4338ca;
+}
+
+.drill-down-sidebar-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drill-down-sidebar-item {
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.drill-down-sidebar-item:hover {
+  background: #f9fafb;
+}
+
+.drill-down-sidebar-item.active {
+  background: #eef2ff;
+  border-left: 3px solid #4f46e5;
+}
+
+.sidebar-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.drill-down-sidebar-item .item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.drill-down-sidebar-item .item-code {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.sidebar-item-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sidebar-action-btn {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #f3f4f6;
+  color: #374151;
+  transition: all 0.2s ease;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-action-btn:hover {
+  background-color: #e5e7eb;
+  transform: scale(1.05);
+}
+
+/* Drill-down container for class list */
+.drill-down-container {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Main drill-down content area */
+.drill-down-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+/* Drill-down header */
+.drill-down-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.drill-down-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.close-btn {
+  background: #f3f4f6;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #374151;
+  transition: background 0.2s ease;
+  font-weight: 500;
+}
+
+.close-btn:hover {
+  background: #e5e7eb;
+}
+
+/* Drill-down content (final level - class contents) */
+.drill-down-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  min-width: 0;
+}
+
+/* Make table scrollable inside drill-down views */
+.drill-down-main .table-wrapper,
+.drill-down-content .table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 20px 20px 20px;
+}
+
+.drill-down-main > p,
+.drill-down-content > p {
+  padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .admin-table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-admin-container {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .drill-down-sidebar {
+    width: 100%;
+    max-height: 300px;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .drill-down-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .modal-content {
+    padding: 20px 16px;
+  }
+  
+  .modal-content form h3 {
+    font-size: 18px;
+  }
+
+  .modal-overlay {
+    padding-top: 70px;
+  }
+
+  .modal-content {
+    max-height: calc(100vh - 90px);
+    padding: 20px 16px;
+  }
+  
+  .action-btn {
+    font-size: 14px;
+    padding: 4px 8px;
+    min-width: 28px;
+  }
+}

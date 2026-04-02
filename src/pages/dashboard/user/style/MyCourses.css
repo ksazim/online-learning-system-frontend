@@ -1,0 +1,107 @@
+.my-courses-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.my-courses-page h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Courses Grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Course Card */
+.course-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.course-card p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Course Details */
+.course-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.course-details span {
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Footer / Payment */
+.course-footer {
+  margin-top: auto;
+}
+
+.payment {
+  font-weight: 500;
+}
+
+.payment.paid {
+  color: #16a34a;
+}
+
+.payment['partially-paid'] {
+  color: #f59e0b;
+}
+
+.payment.no-payment {
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .course-details {
+    flex-direction: column;
+  }
+}
+
+/* Go to Course Button */
+.go-course-btn {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+
+.go-course-btn:hover {
+  background-color: #4338ca;
+}
+
+/* Align button to right in footer */
+.course-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
